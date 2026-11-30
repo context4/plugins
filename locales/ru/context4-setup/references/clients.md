@@ -11,4 +11,4 @@
 | Hermes | [Hermes](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-hermes.md) | [Скиллы Hermes](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-hermes.md) |
 | OpenClaw | [OpenClaw](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-openclaw.md) | [Скиллы OpenClaw](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-openclaw.md) |
 
-ChatGPT web требует плагин; сохранение файлов в каталоге Codex не устанавливает его там. Загрузка ZIP в аккаунт Claude отличается от локальных файлов Claude Code. Один скилл не подключает MCP.
+Для Codex и Claude Code в GitHub marketplace есть плагин с MCP и навыками для публичного адреса. Для другого стенда используй прямой MCP и файлы навыков с адресами этого стенда. В ChatGPT пользовательское MCP-приложение даёт доступ к инструментам; файлы навыков Codex не устанавливают ничего в ChatGPT. Загрузка ZIP в Claude отличается от установки в Claude Code.

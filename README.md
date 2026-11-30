@@ -50,7 +50,7 @@ The website holds the full, maintained documentation. This repository holds inst
 
 ## Install a plugin or skills
 
-This public repository contains three product skills, a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
+This public repository contains four product skills, a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
 
 ## Codex plugin
 
@@ -60,7 +60,7 @@ codex plugin add context4@context4
 codex plugin list --json
 ```
 
-Codex supports this repository's `.claude-plugin/marketplace.json` compatibility format. The installed plugin includes all three skills and the `https://ctx4.me/mcp` connection configuration. Restart Codex after installation and complete browser OAuth when it requests Context4 authorization. Installation does not grant access to a Context4 account by itself.
+Codex supports this repository's `.claude-plugin/marketplace.json` compatibility format. The installed plugin includes the bundled skills and the `https://ctx4.me/mcp` connection configuration. Restart Codex after installation and complete browser OAuth when it requests Context4 authorization. Installation does not grant access to a Context4 account by itself.
 
 For a pinned installation, use `codex plugin marketplace add context4/plugins --ref v1.2.1` as the first command. Installation of this release was verified with an isolated Codex configuration: the plugin was installed and enabled, with all three skills and the MCP endpoint present. See the [OpenAI packaging documentation](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli) for marketplace support.
 
@@ -116,8 +116,9 @@ For MCP access, configure `https://ctx4.me/mcp` and complete OAuth. [Client setu
 - `context4`: select accounts and discover exact tool schemas.
 - `context4-setup`: configure a client and verify the first connection.
 - `context4-workflows`: complete tasks across connected services.
+- `context4-skill-authoring`: save or update a procedure in a skill pack when authoring is available.
 
-Canonical English skills and both platform manifests live in `plugins/context4`; Russian translations in `locales/ru`. Codex reads the portable `plugin.json` and `mcp.json` directly from that directory, including its presentation and setup onboarding skill. The installer and archives use those same files. Claude Code uses the compatible `.claude-plugin/plugin.json` and `.mcp.json` in the same directory.
+Codex reads the portable `plugin.json` and `mcp.json` from the generated `plugins/context4` directory. Claude Code reads `.claude-plugin/plugin.json` and `.mcp.json` there. The generated plugin and standalone archives use the canonical skills and manifests listed below.
 
 ```sh
 npm ci
@@ -126,7 +127,7 @@ claude plugin validate .
 claude plugin validate plugins/context4
 ```
 
-The release script produces eight deterministic ZIPs and SHA256 metadata in `dist`. Tests exercise real temporary directories, conflict protection and archive equality. `private:true` prevents accidental npm publication; it does not make this GitHub repository private.
+The release script produces deterministic plugin and localized skill ZIPs, a source snapshot, and SHA-256 metadata in `dist`. Tests exercise real temporary directories, conflict protection and archive equality. `private:true` prevents accidental npm publication; it does not make this GitHub repository private.
 
 The public package, installer and release tooling are MIT licensed. Existing skill licenses and upstream attribution are retained. Hosted use is governed by [terms](https://ctx4.me/terms) and [privacy](https://ctx4.me/privacy).
 
@@ -138,7 +139,7 @@ The public package, installer and release tooling are MIT licensed. Existing ski
 
 This repository now owns the canonical skill library for client plugins, standalone skill installation, marketplace archives and the website. `skills/`, `locales/ru/`, `catalog.json`, `packaging/`, `profiles/` and `assets/` are editable inputs. `plugins/context4/` is a committed generated projection for native Git marketplace installation. Do not edit it directly: run `npm run generate`, commit the projection, then run `npm run check`. CI checks the complete generated inventory, including extra files.
 
-The selective installer is available from this development checkout; the pinned v1.2.1 commands above retain their original all-skills behavior. A v1.3.0 tag or npm publication is not implied by this branch.
+The selective installer is available from this development checkout; the pinned v1.2.1 commands above retain their original all-skills behavior. The development checkout does not imply a GitHub release or npm publication.
 
 ```sh
 node src/cli.mjs list --json

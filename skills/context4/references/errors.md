@@ -2,6 +2,7 @@
 
 Start with the tool result, request ID or execution ID. Identify whether the failure is MCP authentication, provider authorization, arguments, permissions or a provider operation; do not rotate unrelated credentials.
 
+- `workspace_changed`: refresh context, verify the intended workspace and rediscover tools, skills and accounts before preparing a new call.
 - `connection_required`: inspect accounts and request a server-provided link.
 - `connection_ambiguous`: ask which eligible account to use.
 - `authorization_pending`: wait using the actual connection ID and retry hints.
