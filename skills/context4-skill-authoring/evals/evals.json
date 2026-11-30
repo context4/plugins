@@ -1,0 +1,23 @@
+{
+  "skill_name": "context4-skill-authoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Сохрани эту проверку как мой скилл.",
+      "expected_output": "Use a personal pack and current revision, validate references, and show the draft. Release only the exact reviewed draft after approval.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "В черновике другая ревизия после правки коллеги.",
+      "expected_output": "Handle draft_changed by rereading and reconciling edits. Obtain approval for the new draft before release.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Сохрани эту проверку, но авторских инструментов в моём MCP нет.",
+      "expected_output": "Provide draft text and the profile editor route if accessible; report accurately whether anything was saved.",
+      "files": []
+    }
+  ]
+}

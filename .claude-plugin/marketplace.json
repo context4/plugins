@@ -7,7 +7,7 @@
     {
       "name": "context4",
       "source": "./plugins/context4",
-      "description": "Connect authorized business services with Context4 MCP and three reusable skills."
+      "description": "Connect authorized business services with Context4 MCP and four reusable skills."
     }
   ],
   "description": "Context4 business-service plugins and reusable agent skills."

@@ -3,16 +3,21 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Подключи мой AI к amoCRM через Context4, аккаунт ещё не авторизован.",
-      "expected_output": "Determine host, reuse/configure MCP, install supported skills, return actual Connect Link, await ready, perform one safe read; no fabricated success.",
+      "prompt": "Переключись на другой воркспейс и покажи сделки там.",
+      "expected_output": "Use context if listed, switch by actual ID, discard earlier discovery results; verify workspace and account before the read.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Сверь клиентов в CRM со звонками и подготовь, но не отправляй сообщения.",
-      "expected_output": "Discover both systems, use schemas and eligible accounts, match validated keys, draft only, do not send.",
+      "prompt": "Пока ты искал сделки, я переключил воркспейс в другом клиенте.",
+      "expected_output": "Handle workspace_changed without replaying the previous request. Refresh context and resolve intended workspace before rediscovery.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Покажи сделки. В этом клиенте пока доступны только старые инструменты.",
+      "expected_output": "Use discovered legacy tools only; never assume unified context, skills, or workspace checks are exposed.",
       "files": []
     }
-  ],
-  "execution": "deferred by user"
+  ]
 }

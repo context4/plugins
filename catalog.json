@@ -2,7 +2,7 @@
   {
     "id": "context4",
     "name": "Context4",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "role": "Работа с подключёнными сервисами",
     "baseline": true,
     "files": [
@@ -28,7 +28,7 @@
   {
     "id": "context4-setup",
     "name": "Подключение Context4",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "role": "Установка, MCP, вход и первая проверка",
     "baseline": true,
     "files": [
@@ -38,7 +38,7 @@
       "references/clients.md"
     ],
     "dependencies": {
-      "context4": "1.3.0"
+      "context4": "1.4.0"
     },
     "labels": {
       "en": {
@@ -54,7 +54,7 @@
   {
     "id": "context4-workflows",
     "name": "Задачи между системами",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "role": "Чтение, сопоставление и поручения в нескольких сервисах",
     "baseline": false,
     "files": [
@@ -64,7 +64,7 @@
       "references/matching.md"
     ],
     "dependencies": {
-      "context4": "1.3.0"
+      "context4": "1.4.0"
     },
     "labels": {
       "en": {
@@ -74,6 +74,31 @@
       "ru": {
         "name": "Задачи между системами",
         "description": "Чтение, сопоставление и поручения в нескольких сервисах"
+      }
+    }
+  },
+  {
+    "id": "context4-skill-authoring",
+    "name": "Создание навыка",
+    "version": "1.4.0",
+    "role": "Сохранение, выпуск и передача навыка",
+    "baseline": false,
+    "files": [
+      "SKILL.md",
+      "LICENSE",
+      "ATTRIBUTION.md"
+    ],
+    "dependencies": {
+      "context4": "1.4.0"
+    },
+    "labels": {
+      "en": {
+        "name": "Skill authoring",
+        "description": "Save, publish, and share reusable procedures"
+      },
+      "ru": {
+        "name": "Создание навыка",
+        "description": "Сохранение, выпуск и передача повторяемых процедур"
       }
     }
   }

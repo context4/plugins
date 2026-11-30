@@ -11,4 +11,4 @@ Load one pair, not all clients:
 | Hermes | [Hermes](https://ctx4.me/docs/connect-hermes.md) | [Hermes skills](https://ctx4.me/docs/skills-hermes.md) |
 | OpenClaw | [OpenClaw](https://ctx4.me/docs/connect-openclaw.md) | [OpenClaw skills](https://ctx4.me/docs/skills-openclaw.md) |
 
-ChatGPT web needs a plugin; saving files into a Codex directory cannot install one there. Claude account ZIP upload differs from Claude Code local files. A skill alone does not connect MCP.
+For Codex and Claude Code, the GitHub marketplace plugin includes MCP and skills for the public endpoint. At other endpoints use direct MCP and the deployment-bound skill files. ChatGPT custom MCP adds access through an app; local Codex skill files do not install anything in ChatGPT. Claude hosted ZIP upload differs from Claude Code.
