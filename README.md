@@ -118,7 +118,7 @@ For MCP access, configure `https://ctx4.me/mcp` and complete OAuth. [Client setu
 - `context4-workflows`: complete tasks across connected services.
 - `context4-skill-authoring`: save or update a procedure in a skill pack when authoring is available.
 
-Canonical English skills and both platform manifests live in `plugins/context4`; Russian translations in `locales/ru`. Codex reads the portable `plugin.json` and `mcp.json` directly from that directory, including its presentation and setup onboarding skill. The installer and archives use those same files. Claude Code uses the compatible `.claude-plugin/plugin.json` and `.mcp.json` in the same directory.
+Codex reads the portable `plugin.json` and `mcp.json` from the generated `plugins/context4` directory. Claude Code reads `.claude-plugin/plugin.json` and `.mcp.json` there. The generated plugin and standalone archives use the canonical skills and manifests listed below.
 
 ```sh
 npm ci
