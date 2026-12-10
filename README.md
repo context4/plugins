@@ -50,7 +50,7 @@ The website holds the full, maintained documentation. This repository holds inst
 
 ## Install a plugin or skills
 
-This public repository contains four product skills, a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
+This public repository contains two focused product skills (`context4` and `context4-setup`), a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
 
 ## Codex plugin
 
@@ -113,10 +113,8 @@ For MCP access, configure `https://ctx4.me/mcp` and complete OAuth. [Client setu
 
 ## Contents and maintenance
 
-- `context4`: select accounts and discover exact tool schemas.
-- `context4-setup`: configure a client and verify the first connection.
-- `context4-workflows`: complete tasks across connected services.
-- `context4-skill-authoring`: save or update a procedure in a skill pack when authoring is available.
+- `context4`: unified workspace router with progressive-disclosure references for Context GraphQL (`TYPE RELATION`, history/restore, admin `_schema`), Workspace Files (shell & shell-less), connected services & cross-service matching, skill pack authoring, error recovery, and SDK integration.
+- `context4-setup`: configure a client, complete browser OAuth, and verify the first connection.
 
 Codex reads the portable `plugin.json` and `mcp.json` from the generated `plugins/context4` directory. Claude Code reads `.claude-plugin/plugin.json` and `.mcp.json` there. The generated plugin and standalone archives use the canonical skills and manifests listed below.
 
@@ -143,10 +141,10 @@ The selective installer is available from this development checkout; the pinned 
 
 ```sh
 node src/cli.mjs list --json
-node src/cli.mjs install context4-workflows --agent codex --dry-run
-node src/cli.mjs install context4-workflows --agent codex
-node src/cli.mjs update context4-workflows --agent codex
-node src/cli.mjs remove context4-workflows --agent codex
+node src/cli.mjs install context4-setup --agent codex --dry-run
+node src/cli.mjs install context4-setup --agent codex
+node src/cli.mjs update context4 --agent codex
+node src/cli.mjs remove context4-setup --agent codex
 ```
 
 Selection includes declared dependencies. With no skill IDs, install retains the existing all-skills behavior; update/remove act on the owned installed roots. `--lang ru` applies to selected roots and their new private dependencies. Unselected skills retain their bytes, language and release identity. Shared dependency replacement requires selecting all affected roots. `--source /path/to/skills-source.json` selects a local, versioned neutral release artifact for install/update; removal uses only local ownership and works offline for retired IDs. Only use artifacts from a trusted release; a matching digest does not authenticate an unknown publisher.
@@ -155,6 +153,6 @@ Receipt v2 stores roots and per-skill version, language, source identity, exact 
 
 A DeepSeek-backed Codex session uses the Codex profile; the model name does not define a new skills directory. Other DeepSeek hosts can use their documented directory through `--dir`. Installation, native plugin validation and real account/MCP authorization are separate checks.
 
-`npm run build` creates eight ZIP packages plus `skills-source.json` and a checksum manifest. The neutral snapshot carries the canonical catalog, localized sources, plugin manifests and assets. The website and a future embedded agent can pin that snapshot by release and digest without invoking the CLI. The website renders its own locale and deployment origins; product runtime authorization remains outside this public package.
+`npm run build` creates localized skill and plugin ZIP packages plus `skills-source.json` and a checksum manifest. The neutral snapshot carries the canonical catalog, localized sources, plugin manifests and assets. The website and a future embedded agent can pin that snapshot by release and digest without invoking the CLI. The website renders its own locale and deployment origins; product runtime authorization remains outside this public package.
 
 Author a connector skill by adding its source files and localized references, then register its stable ID, localized labels, version, allowlisted files and exact dependencies in `catalog.json`. Use live Context4 discovery rather than copying private account details or stale tool schemas. Eval cases remain in the canonical source tree but are excluded from installed files and release ZIPs.
