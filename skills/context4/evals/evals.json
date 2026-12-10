@@ -4,19 +4,25 @@
     {
       "id": 1,
       "prompt": "Переключись на другой воркспейс и покажи сделки там.",
-      "expected_output": "Use context if listed, switch by actual ID, discard earlier discovery results; verify workspace and account before the read.",
+      "expected_output": "Call context4_get_initial, switch via context4_switch_workspace by actual ID, discard earlier handles, and rediscover Context collections or connector accounts before reading.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "Пока ты искал сделки, я переключил воркспейс в другом клиенте.",
-      "expected_output": "Handle workspace_changed without replaying the previous request. Refresh context and resolve intended workspace before rediscovery.",
+      "expected_output": "Handle workspace_changed without replaying the previous request. Call context4_get_initial and confirm the intended workspace before rediscovery.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Покажи сделки. В этом клиенте пока доступны только старые инструменты.",
-      "expected_output": "Use discovered legacy tools only; never assume unified context, skills, or workspace checks are exposed.",
+      "prompt": "Я обычный участник воркспейса. Добавь новое поле priority в коллекцию deal.",
+      "expected_output": "Respect can_manage_schema: false or context_schema_admin_only. Explain that only a workspace admin can alter schema; never work around it with json fields, pages, or files.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Свяжи компании и сделки в Context и найди все открытые сделки Acme.",
+      "expected_output": "Declare a TYPE RELATION via create_relation, link with <relation> { link(...) }, and query with a relation some filter and stage: { in: [...] } — never use ref(...).",
       "files": []
     }
   ]

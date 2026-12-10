@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "context4",
-  "version": "1.4.0",
-  "description": "Connect AI to amoCRM, Bitrix24, Wazzup, Mango Office, Fintablo, Voximplant, Grafana and other authorized services through Context4 MCP.",
+  "version": "2.0.0",
+  "description": "Connect AI to workspace Context GraphQL databases, Files, and authorized business services through Context4 MCP.",
   "homepage": "@@CONTEXT4_DOCS_ORIGIN@@",
   "extensions": {
     "com.openai": {

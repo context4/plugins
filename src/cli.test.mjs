@@ -68,7 +68,7 @@ test("repeat installation and locale update retain byte ownership and unrelated 
     );
     assert.equal(receipt.schemaVersion, 2);
     for (const skill of Object.values(receipt.skills)) assert.equal(skill.locale, "ru");
-    for (const skill of Object.values(receipt.skills)) assert.equal(skill.version, "1.4.0");
+    for (const skill of Object.values(receipt.skills)) assert.equal(skill.version, "2.0.0");
     await run(["remove", ...flags], o);
     assert.equal(
       await readFile(path.join(root, "other/SKILL.md"), "utf8"),
@@ -176,7 +176,5 @@ test("explicit custom path works; unsupported or ambiguous invocations do not wr
     assert.deepEqual(JSON.parse(await run(["list"], o)), [
       "context4",
       "context4-setup",
-      "context4-workflows",
-      "context4-skill-authoring",
     ]);
   }));

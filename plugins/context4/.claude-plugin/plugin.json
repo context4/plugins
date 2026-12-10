@@ -1,8 +1,8 @@
 {
   "name": "context4",
   "displayName": "Context4",
-  "version": "1.4.0",
-  "description": "Use authorized business services through Context4 MCP, with setup and cross-service workflow skills.",
+  "version": "2.0.0",
+  "description": "Use Context4 MCP for workspace Context GraphQL, Files, authorized business services, and skill packs.",
   "author": {
     "name": "MATVEIKIN SERGEI"
   },

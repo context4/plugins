@@ -121,3 +121,55 @@ test("dry run exposes selection without creating the destination",async()=>sandb
   assert.deepEqual(plan.install,["context4","context4-setup"]);
   await assert.rejects(access(path.join(cwd,"installed")));
 }));
+
+async function customRelease(cwd,version,ids,dependencies={}) {
+  const directory = path.join(cwd,`rel-${version}-${ids.join("-")}`); await mkdir(directory);
+  await writeFile(path.join(directory,"package.json"),JSON.stringify({version,repository:{url:"https://github.com/context4/plugins"}}));
+  const catalog = ids.map((id)=>({id,version,files:["SKILL.md"],dependencies:dependencies[id]??{}}));
+  await writeFile(path.join(directory,"catalog.json"),JSON.stringify(catalog));
+  for (const id of ids) for (const locale of ["en","ru"]) {
+    const folder = path.join(directory,locale==="en"?"skills":"locales/ru",id); await mkdir(folder,{recursive:true});
+    await writeFile(path.join(folder,"SKILL.md"),`---\nname: ${id}\ndescription: ${id} instructions\n---\n${version} ${locale} ${id}\n`);
+  }
+  const file = path.join(cwd,`rel-${version}-${ids.join("-")}.json`);
+  await writeFile(file,JSON.stringify(await loadLibrary(directory)));
+  return file;
+}
+
+test("full update and full install cleanly retire removed v1.4.0 roots while preserving ownership checks",async()=>sandbox(async(cwd)=>{
+  const v1 = await customRelease(cwd,"1.4.0",["context4","context4-setup","context4-workflows","context4-skill-authoring"],{
+    "context4-setup":{context4:"1.4.0"},
+    "context4-workflows":{context4:"1.4.0"},
+    "context4-skill-authoring":{context4:"1.4.0"},
+  });
+  const v2 = await customRelease(cwd,"2.0.0",["context4","context4-setup"],{
+    "context4-setup":{context4:"2.0.0"},
+  });
+  await execute(cwd,["install","--source",v1]);
+  const dry = JSON.parse(await execute(cwd,["update","--source",v2,"--dry-run"]));
+  assert.deepEqual(dry.install,["context4","context4-setup"]);
+  assert.deepEqual(dry.remove,["context4-skill-authoring","context4-workflows"]);
+  // Local edits to a retired skill still block upgrade before any file mutation.
+  const wfFile = path.join(cwd,"installed/context4-workflows/SKILL.md");
+  const originalWf = await readFile(wfFile,"utf8");
+  await writeFile(wfFile,"local edit");
+  await assert.rejects(execute(cwd,["update","--source",v2]),/Local changes/);
+  await writeFile(wfFile,originalWf);
+  // Clean no-ID update upgrades surviving roots and deletes retired directories.
+  await execute(cwd,["update","--source",v2]);
+  const upgraded = await receipt(cwd);
+  assert.deepEqual(upgraded.roots,["context4","context4-setup"]);
+  assert.equal(upgraded.skills.context4.version,"2.0.0");
+  assert.equal(upgraded.skills["context4-setup"].version,"2.0.0");
+  await assert.rejects(access(path.join(cwd,"installed/context4-workflows")));
+  await assert.rejects(access(path.join(cwd,"installed/context4-skill-authoring")));
+  // Full install over a retired v1.4.0 install also succeeds cleanly.
+  await execute(cwd,["remove"]);
+  await execute(cwd,["install","--source",v1]);
+  await execute(cwd,["install","--source",v2]);
+  assert.deepEqual((await receipt(cwd)).roots,["context4","context4-setup"]);
+  // Update with only retired roots fails closed with actionable guidance.
+  await execute(cwd,["remove"]);
+  await execute(cwd,["install","context4-workflows","--source",v1]);
+  await assert.rejects(execute(cwd,["update","--source",v2]),/No installed roots exist in release 2\.0\.0/);
+}));

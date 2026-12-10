@@ -2,7 +2,7 @@
 
 # Context4 MCP — business tools for your AI assistant
 
-Context4 connects Codex and Claude Code to business services through accounts you authorize. This plugin includes the Context4 MCP connection and four skills: workspace-aware service discovery, client setup, workflows across services, and reusable skill authoring. Available actions depend on your account, workspace permissions and active provider connections.
+Context4 connects Codex and Claude Code to workspace Context GraphQL databases, Files, and business services through accounts you authorize. This plugin includes the Context4 MCP connection and two focused skills: `context4` (Context GraphQL, Files, connected services, cross-service matching, and skill pack authoring via progressive-disclosure references) and `context4-setup` (client setup and OAuth verification). Available actions depend on your account, workspace permissions and active provider connections.
 
 **[Explore Context4 →](https://ctx4.me/?utm_source=github&utm_medium=plugin-readme&utm_campaign=mcp-presence)** · [Choose your AI client](https://ctx4.me/connect?utm_source=github&utm_medium=plugin-readme&utm_campaign=mcp-presence) · [Browse connectors](https://ctx4.me/apps?utm_source=github&utm_medium=plugin-readme&utm_campaign=mcp-presence)
 

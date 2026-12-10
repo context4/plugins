@@ -50,7 +50,7 @@ The website holds the full, maintained documentation. This repository holds inst
 
 ## Install a plugin or skills
 
-This public repository contains four product skills, a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
+This public repository contains two focused product skills (`context4` and `context4-setup`), a plugin and marketplace for Codex and Claude Code, OpenAI plugin metadata, and a local skills installer. It contains no service backend or account credentials.
 
 ## Codex plugin
 
@@ -113,10 +113,8 @@ For MCP access, configure `https://ctx4.me/mcp` and complete OAuth. [Client setu
 
 ## Contents and maintenance
 
-- `context4`: select accounts and discover exact tool schemas.
-- `context4-setup`: configure a client and verify the first connection.
-- `context4-workflows`: complete tasks across connected services.
-- `context4-skill-authoring`: save or update a procedure in a skill pack when authoring is available.
+- `context4`: unified workspace router with progressive-disclosure references for Context GraphQL (`TYPE RELATION`, history/restore, admin `_schema`), Workspace Files (shell & shell-less), connected services & cross-service matching, skill pack authoring, error recovery, and SDK integration.
+- `context4-setup`: configure a client, complete browser OAuth, and verify the first connection.
 
 Codex reads the portable `plugin.json` and `mcp.json` from the generated `plugins/context4` directory. Claude Code reads `.claude-plugin/plugin.json` and `.mcp.json` there. The generated plugin and standalone archives use the canonical skills and manifests listed below.
 
@@ -143,18 +141,18 @@ The selective installer is available from this development checkout; the pinned 
 
 ```sh
 node src/cli.mjs list --json
-node src/cli.mjs install context4-workflows --agent codex --dry-run
-node src/cli.mjs install context4-workflows --agent codex
-node src/cli.mjs update context4-workflows --agent codex
-node src/cli.mjs remove context4-workflows --agent codex
+node src/cli.mjs install context4-setup --agent codex --dry-run
+node src/cli.mjs install context4-setup --agent codex
+node src/cli.mjs update context4 --agent codex
+node src/cli.mjs remove context4-setup --agent codex
 ```
 
-Selection includes declared dependencies. With no skill IDs, install retains the existing all-skills behavior; update/remove act on the owned installed roots. `--lang ru` applies to selected roots and their new private dependencies. Unselected skills retain their bytes, language and release identity. Shared dependency replacement requires selecting all affected roots. `--source /path/to/skills-source.json` selects a local, versioned neutral release artifact for install/update; removal uses only local ownership and works offline for retired IDs. Only use artifacts from a trusted release; a matching digest does not authenticate an unknown publisher.
+Selection includes declared dependencies. With no skill IDs, `install` acts on the current release catalog and cleanly retires owned roots removed from the release (such as `context4-workflows` and `context4-skill-authoring` when upgrading from v1.4.0 to v2.0.0) after verifying local ownership so locally modified files are never overwritten; no-ID `update` does the same when at least one installed root survives in the new catalog. When all installed roots are retired, no-ID `update` fails rather than retiring them: remove the retired roots with `remove <id>` before installing current skills, or run no-ID `install` to retire them and install the current catalog. `--lang ru` applies to selected roots and their new private dependencies. Unselected skills retain their bytes, language and release identity. Shared dependency replacement requires selecting all affected roots. If a retired root (such as `context4-workflows` or `context4-skill-authoring`) blocks replacing a shared dependency like `context4` during a selective `update`, remove the retired root first with `remove <id>` before updating the selected surviving root, or run `update` with no skill IDs to retire removed roots and update all surviving roots. `--source /path/to/skills-source.json` selects a local, versioned neutral release artifact for install/update; removal uses only local ownership and works offline for retired IDs. Only use artifacts from a trusted release; a matching digest does not authenticate an unknown publisher.
 
 Receipt v2 stores roots and per-skill version, language, source identity, exact dependencies and installed hashes. Legacy v1 receipts migrate during mutation; unavailable legacy source provenance is explicitly recorded, never invented. Locally modified files and unowned directories are not overwritten. An interrupted transaction retains a journal and backups for recovery on the next command. A legacy lock or interrupted recovery may require inspection before retrying.
 
 A DeepSeek-backed Codex session uses the Codex profile; the model name does not define a new skills directory. Other DeepSeek hosts can use their documented directory through `--dir`. Installation, native plugin validation and real account/MCP authorization are separate checks.
 
-`npm run build` creates eight ZIP packages plus `skills-source.json` and a checksum manifest. The neutral snapshot carries the canonical catalog, localized sources, plugin manifests and assets. The website and a future embedded agent can pin that snapshot by release and digest without invoking the CLI. The website renders its own locale and deployment origins; product runtime authorization remains outside this public package.
+`npm run build` creates localized skill and plugin ZIP packages plus `skills-source.json` and a checksum manifest. The neutral snapshot carries the canonical catalog, localized sources, plugin manifests and assets. The website and a future embedded agent can pin that snapshot by release and digest without invoking the CLI. The website renders its own locale and deployment origins; product runtime authorization remains outside this public package.
 
 Author a connector skill by adding its source files and localized references, then register its stable ID, localized labels, version, allowlisted files and exact dependencies in `catalog.json`. Use live Context4 discovery rather than copying private account details or stale tool schemas. Eval cases remain in the canonical source tree but are excluded from installed files and release ZIPs.

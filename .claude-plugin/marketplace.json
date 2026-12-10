@@ -7,7 +7,7 @@
     {
       "name": "context4",
       "source": "./plugins/context4",
-      "description": "Connect authorized business services with Context4 MCP and four reusable skills."
+      "description": "Connect workspace Context GraphQL, Files, and authorized business services with Context4 MCP and two focused skills."
     }
   ],
   "description": "Context4 business-service plugins and reusable agent skills."
