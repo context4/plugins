@@ -45,7 +45,24 @@ function desiredEntry(source,id,locale) {
 function planOperation(options,source,previous) {
   const old = previous ?? { schemaVersion: 2, roots: [], host: options.agent ?? 'custom', skills: {} };
   const next = structuredClone(old), replacements = {};
-  const selected = options.selected.length ? options.selected : options.command === 'install' ? source.catalog.map((item) => item.id) : old.roots;
+  const catalogIds = new Set(source.catalog.map((item) => item.id));
+  const fullSelection = options.selected.length === 0;
+  let retiredRoots = [];
+  let selected;
+  if (!fullSelection) {
+    selected = options.selected;
+  } else if (options.command === 'install') {
+    selected = source.catalog.map((item) => item.id);
+    retiredRoots = old.roots.filter((id) => !catalogIds.has(id));
+  } else if (options.command === 'update') {
+    selected = old.roots.filter((id) => catalogIds.has(id));
+    retiredRoots = old.roots.filter((id) => !catalogIds.has(id));
+    if (!selected.length && retiredRoots.length) {
+      throw new Error(`No installed roots exist in release ${source.release}: ${retiredRoots.join(', ')}; use remove to uninstall retired skills or install to add current skills`);
+    }
+  } else {
+    selected = old.roots;
+  }
   if (options.command !== 'install' && selected.some((id) => !Object.hasOwn(old.skills,id))) throw new Error(`Skill is not installed: ${selected.find((id) => !Object.hasOwn(old.skills,id))}`);
   if (options.command === 'remove') {
     const roots = new Set(old.roots.filter((id) => !selected.includes(id))), needed = new Set();
@@ -56,8 +73,9 @@ function planOperation(options,source,previous) {
     for (const id of Object.keys(old.skills)) if (!needed.has(id)) { delete next.skills[id]; replacements[id] = null; }
   } else {
     resolveSkills(source,selected);
-    const roots = new Set([...old.roots,...selected]);
-    const retained = old.roots.filter((id) => !selected.includes(id));
+    const activeOldRoots = old.roots.filter((id) => !retiredRoots.includes(id));
+    const roots = new Set([...activeOldRoots,...selected]);
+    const retained = activeOldRoots.filter((id) => !selected.includes(id));
     const protectedIds = new Set();
     function protect(id) { if (protectedIds.has(id)) return; protectedIds.add(id); for (const dependency of Object.keys(old.skills[id].dependencies)) protect(dependency); }
     for (const id of retained) protect(id);

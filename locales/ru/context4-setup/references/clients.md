@@ -8,7 +8,7 @@
 | Claude web / desktop | [Claude](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-claude.md) | [Скиллы Claude](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-claude.md) |
 | Codex | [Codex](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-codex.md) | [Скиллы Codex](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-codex.md) |
 | Claude Code | [Claude Code](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-claude-code.md) | [Скиллы Claude Code](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-claude-code.md) |
-| Cursor / Antigravity / прочие MCP-клиенты | Streamable HTTP `@@CONTEXT4_MCP_URL@@` с браузерным OAuth | Установка `context4` + `context4-setup` через CLI (`--agent cursor` или `--dir`) |
+| Cursor / Antigravity / прочие MCP-клиенты | Streamable HTTP `@@CONTEXT4_MCP_URL@@` с браузерным OAuth | Установка `context4` + `context4-setup` через CLI. Cursor: `--agent cursor`. Antigravity: `--dir .agents/skills`. |
 | Hermes | [Hermes](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-hermes.md) | [Скиллы Hermes](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-hermes.md) |
 | OpenClaw | [OpenClaw](@@CONTEXT4_DOCS_ORIGIN@@/docs/connect-openclaw.md) | [Скиллы OpenClaw](@@CONTEXT4_DOCS_ORIGIN@@/docs/skills-openclaw.md) |
 
