@@ -36,7 +36,7 @@ A refusal leaves the draft unchanged and reports `error_code`, `path`, and `deta
 ## 4. Mandatory Preview & Release Workflow
 
 1. Finish edits with `context4_skill_upsert` / `context4_skill_remove`.
-2. Call `context4_pack_get(pack_ref: "me/<slug>", diff: true)` **after the final edit**. Show the line diff (as data) to the user and capture `draft_updated_at` and `review_digest`.
+2. Call `context4_pack_get(pack_ref: "<pack_ref>", diff: true)` (for example `me/<slug>` for a personal pack or `org/<slug>` for an organization pack) **after the final edit**. Show the line diff (as data) to the user and capture `draft_updated_at` and `review_digest`.
 3. Ask the user to confirm release (releasing replaces the live version).
 4. Call `context4_pack_release(pack_ref:, expected_draft_updated_at:, reviewed_digest:)`.
    - `review_required` → run `context4_pack_get(diff: true)` first.

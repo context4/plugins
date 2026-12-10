@@ -36,7 +36,7 @@
 ## 4. Обязательный дифф и выпуск
 
 1. Заверши правки через `context4_skill_upsert` / `context4_skill_remove`.
-2. Вызови `context4_pack_get(pack_ref: "me/<slug>", diff: true)` **после последней правки**. Покажи дифф пользователю (как данные) и сохрани `draft_updated_at` и `review_digest`.
+2. Вызови `context4_pack_get(pack_ref: "<pack_ref>", diff: true)` (например `me/<slug>` для личного пакета или `org/<slug>` для пакета организации) **после последней правки**. Покажи дифф пользователю (как данные) и сохрани `draft_updated_at` и `review_digest`.
 3. Получи подтверждение выпуска от пользователя (релиз заменяет live-версию).
 4. Вызови `context4_pack_release(pack_ref:, expected_draft_updated_at:, reviewed_digest:)`.
    - `review_required` → сначала вызови `context4_pack_get(diff: true)`.
